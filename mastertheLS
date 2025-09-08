@@ -1,4 +1,4 @@
-find . -maxdepth 1 -mindepth 1 ! -name ".*" -printf "%A@ %p\n" | sort -nr | awk -F' ' '{
+find . -maxdepth 1 -mindepth 1 ! -name ".*" -printf "%A@ %p\n" | sort -n | awk -F' ' '{
     name=$2;
     sub(/^.\//, "", name);    # Remove leading ./ from name
     if (system("[ -d \"" name "\" ]") == 0) {
