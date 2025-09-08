@@ -1,0 +1,15 @@
+find . -maxdepth 1 -mindepth 1 ! -name ".*" -printf "%A@ %p\n" | sort -nr | awk -F' ' '{
+    name=$2;
+    sub(/^.\//, "", name);    # Remove leading ./ from name
+    if (system("[ -d \"" name "\" ]") == 0) {
+        name=name"/";
+    }
+    names[++i] = name;
+}
+END {
+    for (j = 1; j <= i; j++) {
+        printf "%s", names[j];
+        if (j < i) printf ",";
+    }
+    printf "\n";
+}'
