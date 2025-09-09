@@ -8,5 +8,5 @@ json_url="https://learn.zone01kisumu.ke/assets/superhero/all.json"
 
 # Fetch and extract the relatives, keeping literal \n in one line
 curl -s "$json_url" | jq -r --arg id "$HERO_ID" '
-  .[] | select(.id == ($id | tonumber)) | .connections.relatives
-' | tr -d '\n'
+  .[] | select(.id == ($id | tonumber)) | .connections.relatives | @json
+' | sed -E 's/^"(.*)"$/\1/'
