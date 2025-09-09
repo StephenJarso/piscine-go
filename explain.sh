@@ -2,7 +2,7 @@
 echo "Annabel Church"
 echo "699607"
 
-echo "blue honda"
+echo "Blue Honda"
 
 
 printf "%s\n" \
