@@ -1,9 +1,9 @@
 #!/bin/bash
 
-export INTERVIEW_ID=$(grep -r "Annabel Church" interviews/ | grep -oE '[0-9]{6}')
+INTERVIEW_NUMBER=$(head -n 179 streets/Buckingham_Place | tail -n 1 | grep -o '[0-9]\+')
 
-echo "$INTERVIEW_ID"
+echo "$INTERVIEW_NUMBER"
 
-cat "interviews/interview-$INTERVIEW_ID.txt"
+cat "interviews/interview-${INTERVIEW_NUMBER}"
 
 echo "$MAIN_SUSPECT"
