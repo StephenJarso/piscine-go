@@ -3,5 +3,5 @@
 #awk or sed can do the job
 #sed -n 'p;n'
 #awk 'NR % 2 == 1'
-sed -n 'p;n'
+ls -l | sed -n 'p;n'
 
