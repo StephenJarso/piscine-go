@@ -1,3 +1,4 @@
 #!/bin/bash
 
-ls -l | sed '1d; n; p'
+ls -l | sed -n 'n;p'
+
