@@ -1,4 +1,5 @@
 package piscine
+
 import "github.com/01-edu/z01"
 
 func getLastDigit(a,b,c rune) rune {
