@@ -14,7 +14,7 @@ func PrintComb2() {
 	for a := '0'; a <= '9'; a++ {
 		for b := '0'; b <= '9'; b++ {
 			for c:= a; c <= '9'; c++ {
-				d := getLastDigit(a,b,c)
+				d := getLastDigit(a, b, c)
 				for ; d <= '9'; d++ {
 					z01.PrintRune(a)
 					z01.PrintRune(b)
