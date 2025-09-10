@@ -14,7 +14,7 @@ func PrintComb2() {
 			}
 			z01.PrintRune(' ')
 			if b < 10 {
-				z01.PrintRune(0)
+				z01.PrintRune('0')
 				z01.PrintRune(b)
 			} else {
 				z01.PrintRune(b / 10)
