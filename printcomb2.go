@@ -4,7 +4,7 @@ import "github.com/01-edu/z01"
 
 func getLastDigit(a,b,c rune) rune {
 	if c == a {
-		return b+1
+		return b + 1
 	} else {
 		return '0'
 	}
