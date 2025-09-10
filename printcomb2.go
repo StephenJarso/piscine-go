@@ -2,7 +2,7 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-func getLastDigit(a,b,c rune) rune {
+func getLastDigit(a, b, c rune) rune {
 	if c == a {
 		return b + 1
 	} else {
