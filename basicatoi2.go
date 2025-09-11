@@ -1,5 +1,5 @@
 package piscine
-	
+
 func BasicAtoi2(s string) int {
 	result := 0
 	for _, char := range s {
