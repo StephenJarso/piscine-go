@@ -10,6 +10,9 @@ func Atoi(s string) int {
 		start = 1
 	}
 	for i := start; i < len(s); i++ {
+		if s[0] == '-'{
+			return -Atoi(s[1:])
+		}
 		if s[i] < '0' || s[i] > '9' {
 			return 0
 		}
