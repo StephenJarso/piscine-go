@@ -7,7 +7,7 @@ func Atoi(s string) int {
 	if len(s) == 0 {
 		return 0
 	}
-	for start < len(s) && (s[start] == '-' ){
+	for start < len(s) && (s[start] == '-' ) {
 		signCount++
 		start++
 	}
