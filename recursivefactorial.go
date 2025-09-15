@@ -12,7 +12,6 @@ func RecursiveFactorial(nb int) int {
 			return 0
 		}
 		result = result * RecursiveFactorial(i - 1)
-
-}
-return result
+	}
+	return result
 }
