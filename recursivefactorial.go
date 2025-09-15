@@ -1,9 +1,7 @@
 package piscine
 
 func RecursiveFactorial(nb int) int {
-
 	result := 1
-
 	if nb < 0 {
 		return 0
 	}
