@@ -6,6 +6,9 @@ func IterativeFactorial(nb int) int {
 		return 0
 	}
 	for i := 1; i <= nb; i++ {
+		if result > 2147483647{
+			return 0
+		}
 		result = result * i
 	}
 	return result
