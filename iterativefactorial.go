@@ -5,5 +5,5 @@ func IterativeFactorial(nb int) int {
 	for i:=0; i<=nb; i++ {
 		result = nb * (nb - 1)
 	}
-	return result
+	return 0
 }
