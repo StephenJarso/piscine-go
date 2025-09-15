@@ -8,10 +8,10 @@ func main() {
 	EightQueens()
 }
 
-func IsSafe(qn int, rp int, pos [8]int) bool {
-	for i := 0; i < qn; i++ {
+func IsSafe(row int, col int, pos [8]int) bool {
+	for i := 0; i < row; i++ {
 		t := pos[i]
-		if t == rp || t == rp-(qn-i) || t == rp+(qn-i) {
+		if t == col || t == col-(row-i) || t == col+(row-i) {
 			return false
 		}
 	}
