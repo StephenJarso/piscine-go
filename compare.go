@@ -13,8 +13,12 @@ func Compare(a, b string) int {
 			if a[:lenB] == b {
 				return 1
 			}
+			} else if lenA > lenB {
+			if a[:lenB] != b {
+				return -1
+			}
 			} else {
 				return -1
 			}
-	return -1
+	return 0
 }
