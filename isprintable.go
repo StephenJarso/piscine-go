@@ -2,7 +2,7 @@ package piscine
 
 func IsPrintable(s string) bool {
 	for _, char := range s {
-		if char < 'A' || char > 'Z' || char < 'a' || char > 'z' || char < '0' || char > '9' {
+		if char < 30 || char > 126 {
 			return false
 		}
 	}
