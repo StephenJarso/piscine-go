@@ -4,7 +4,7 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func PrintNbrInOrder(n int){
+func PrintNbrInOrder(n int) {
 	var result []int
 	for n > 0 {
 		result = append(result, n%10)
