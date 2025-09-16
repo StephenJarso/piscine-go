@@ -5,8 +5,10 @@ func Compare(a, b string) int {
 	lenB := len(b)
 	if lenA == lenB {
 		for i := 0; i < lenA; i++ {
-			if a[i] != b[i] {
+			if a[i] == b[i] {
 				return 0
+			} else {
+				return -1
 			}
 		}
 		} else if lenA > lenB {
