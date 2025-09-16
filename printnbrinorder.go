@@ -10,7 +10,7 @@ func PrintNbrInOrder(n int){
 		result = append(result, n%10)
 		n /= 10
 	}
-	for i := 0; i < len(result); i++{
+	for i := 0; i < len(result); i++ {
 		for j := i + 1; j < len(result); j++ {
 			if result[i] > result[j] {
 				result[i], result[j] = result[j], result[i]
