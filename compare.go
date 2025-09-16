@@ -8,7 +8,7 @@ func Compare(a, b string) int {
 			if a[i] != b[i] {
 				return 0
 			}
-			} 
+		}
 		} else if lenA > lenB {
 			return -1
 			} else {
