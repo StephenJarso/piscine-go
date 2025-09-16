@@ -1,11 +1,12 @@
 package piscine
 
 func NRune(s string, n int) rune {
-	for index, char := range s {
-		if index == n {
-			index == index-1
+	count :=1
+	for _, char := range s {
+		if count == n {
 			return char
 		}
+		count++
 	}
 	return 0
 }
