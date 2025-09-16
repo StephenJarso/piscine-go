@@ -10,9 +10,10 @@ func Compare(a, b string) int {
 			}
 		}
 		} else if lenA > lenB {
-			return -1
-			} else {
+			if a[:lenB] == b {
 				return 1
+			} else {
+				return -1
 			}
 	return 0
 }
