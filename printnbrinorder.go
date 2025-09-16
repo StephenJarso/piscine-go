@@ -18,6 +18,6 @@ func PrintNbrInOrder(n int) {
 		}
 	}
 	for _, char := range result {
-		z01.PrintRune(char)
+		z01.PrintRune(rune(char + '0'))
 	}
 }
