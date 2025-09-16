@@ -10,8 +10,8 @@ func main() {
 
 func IsSafe(row int, col int, pos [8]int) bool {
 	for i := 0; i < row; i++ {
-		t := pos[i]
-		if t == col || t == col-(row-i) || t == col+(row-i) {
+		preCol := pos[i]
+		if preCol == col || preCol == col-(row-i) || preCol == col+(row-i) {
 			return false
 		}
 	}
