@@ -6,6 +6,9 @@ import (
 
 func PrintNbrInOrder(n int) {
 	var result []int
+	if n == 0 {
+		z01.PrintRune('0')
+	}
 	for n > 0 {
 		result = append(result, n%10)
 		n /= 10
