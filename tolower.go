@@ -3,7 +3,7 @@ package piscine
 func ToLower(s string) string {
 	result := []rune(s)
 	for i, char := range result {
-		if char >= 'a' && char <= 'z' {
+		if char >= 'A' && char <= 'Z' {
 			result[i] = char + 32
 		}
 	}
