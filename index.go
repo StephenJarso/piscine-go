@@ -1,9 +1,9 @@
 package piscine
 
 func Index(s string, toFind string) int {
-	for index, char := range s {
-		if char == rune(toFind[0]) {
-			return index
+	for i:=0; i < len(s); i++ {
+		if s[i:i+len(toFind)] == toFind {
+			return i
 		}
 	}
 	return -1
