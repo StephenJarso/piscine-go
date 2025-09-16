@@ -1,7 +1,7 @@
 package piscine
 
 func NRune(s string, n int) rune {
-	for index, char :=range s {
+	for index, char := range s {
 		if index == n {
 			return char
 		}
