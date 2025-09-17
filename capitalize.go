@@ -20,7 +20,7 @@ result := []rune(s)
 		}
 		if char >= 'A' && char <= 'Z' && i != 0 {
 			pre:= result[i-1]
-			if pre != ' ' && !((char > 'Z' || char < 'A') && (char > '9' || char < '0') && (char > 'z' || char < 'a') && i+1 < len(result)){
+			if pre != ' ' && ((char > 'Z' || char < 'A') && (char > '9' || char < '0') && (char > 'z' || char < 'a')){
 				result[i] = char + 32
 			}
 		}
