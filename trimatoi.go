@@ -17,7 +17,6 @@ func TrimAtoi(s string) int {
 			foundDigit = true
 		}
 		return 0
-		
 	}
 	return sign * result
 }
