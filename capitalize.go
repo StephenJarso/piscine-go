@@ -3,6 +3,7 @@ package piscine
 func Capitalize(s string) string {
 	result := []rune(s)
 	newWord := true
+
 	for i, char := range result {
 		if char >= 'A' && char <= 'Z' {
 			if !newWord {
@@ -20,5 +21,6 @@ func Capitalize(s string) string {
 			newWord = true
 		}
 	}
+
 	return string(result)
 }
