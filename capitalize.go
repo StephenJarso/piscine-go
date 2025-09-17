@@ -12,7 +12,7 @@ result := []rune(s)
 			result[i+1] = next-32
 		}
 		}
-		if (char > 'Z' || char < 'A') && (char > '9' || char < '0') && (char > 'z' || char < 'a'){
+		if (char > 'Z' || char < 'A') && (char > '9' || char < '0') && (char > 'z' || char < 'a') && i+1 < len(result) {
 			next := result[i+1]
 			if (next <= 'z' && next >= 'a') {
 			result[i+1] = next-32
