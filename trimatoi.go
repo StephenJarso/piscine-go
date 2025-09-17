@@ -16,6 +16,7 @@ func TrimAtoi(s string) int {
 			result = result*10 + int(char-'0')
 			foundDigit = true
 		}
-	}
 	return sign * result
+	}
+	return 0
 }
