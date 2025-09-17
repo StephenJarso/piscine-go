@@ -11,9 +11,10 @@ func TrimAtoi(s string) int {
 		if char >= '0' && char <= '9' {
 			result = result*10 + int(char-'0')
 			foundDigit = true
-		} else {
-			return 0
 		}
+	}
+	if !foundDigit {
+		return 0
 	}
 	return sign * result
 }
