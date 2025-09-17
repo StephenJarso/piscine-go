@@ -1,9 +1,5 @@
 package piscine
 
-import (
-	"github.com/01-edu/z01"
-)
-
 func TrimAtoi(s string) int {
 	sign := 1
 	result := 0
