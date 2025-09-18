@@ -9,15 +9,15 @@ import (
 func main() {
 	arguments := os.Args
 	upper := false
+	start := 1
 	var letter rune
 	length := len(arguments)
 	var runes []rune
 	if length > 1 && arguments[1] == "--upper" {
 		upper = true
-		arguments = arguments[1:]
-		length--
+		start = 2
 	}
-	for i := 1; i < length; i++ {
+	for i := start; i < length; i++ {
 		runes = []rune(arguments[i])
 		num := 0
 		for _, ch := range runes {
@@ -27,9 +27,9 @@ func main() {
 		}
 		if num >= 1 && num <= 26 {
 			if upper {
-				letter := rune('A' + num - 1)
+				letter = rune('A' + num - 1)
 			} else {
-				letter := rune('a' + num - 1)
+				letter = rune('a' + num - 1)
 			}
 			z01.PrintRune(letter)
 		}
