@@ -14,7 +14,7 @@ func main() {
 	length := len(arguments)
 	var runes []rune
 	if length < 1 {
-		z01.printRune('')
+		z01.PrintRune('')
 	}
 	if length > 1 && arguments[1] == "--upper" {
 		upper = true
