@@ -13,10 +13,8 @@ func main() {
 
 	for i := 0; i < length; i++ {
 		runes = []rune(arguments[i])
-		for i, ch := range runes {
-			if i > 1 {
-				z01.PrintRune(ch)
-			}
+		for _, ch := range runes {
+			z01.PrintRune(ch)
 		}
 		z01.PrintRune('\n')
 	}
