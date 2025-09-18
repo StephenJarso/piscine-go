@@ -9,6 +9,7 @@ import (
 func main() {
 	arguments := os.Args
 	upper := false
+	printed := false
 	start := 1
 	var letter rune
 	length := len(arguments)
@@ -32,8 +33,13 @@ func main() {
 				letter = rune('a' + num - 1)
 			}
 			z01.PrintRune(letter)
+			printed = true
 		} else {
 			z01.PrintRune(' ')
+			printed = true
 		}
+	}
+	if printed {
+		z01.PrintRune('\n')
 	}
 }
