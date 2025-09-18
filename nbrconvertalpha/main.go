@@ -13,9 +13,7 @@ func main() {
 	var letter rune
 	length := len(arguments)
 	var runes []rune
-	if length < 1 {
-		return
-	}
+	
 	if length > 1 && arguments[1] == "--upper" {
 		upper = true
 		start = 2
@@ -38,6 +36,8 @@ func main() {
 		} else {
 			z01.PrintRune(' ')
 		}
+	}
+	if len > 1 {
 		z01.PrintRune('\n')
 	}
 }
