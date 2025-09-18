@@ -7,12 +7,10 @@ import (
 )
 
 func main() {
-	arguments := os.Args
-	name := arguments[0]
+	name := os.Args[0]
 
-	runes := []rune(name)
-	for i := range runes {
-		z01.PrintRune(runes[i])
+	for _, i := range name {
+		z01.PrintRune(i)
 	}
 	z01.PrintRune('\n')
 }
