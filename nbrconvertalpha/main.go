@@ -12,6 +12,11 @@ func main() {
 	var letter rune
 	length := len(arguments)
 	var runes []rune
+	if length > 1 && arguments[1] == "--toupper" {
+		upper = true
+		arguments = arguments[1:]
+		length--
+	}
 	for i := 1; i < length; i++ {
 		runes = []rune(arguments[i])
 		num := 0
