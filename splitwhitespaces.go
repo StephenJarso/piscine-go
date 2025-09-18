@@ -10,7 +10,7 @@ func SplitWhiteSpaces(s string) []string {
 				word = ""
 			}
 		} else {
-			word = word + string(ch)
+			word = word + string(char)
 		}
 	}
 	if word != "" {
