@@ -37,7 +37,4 @@ func main() {
 			z01.PrintRune(' ')
 		}
 	}
-	if len > 1 {
-		z01.PrintRune('\n')
-	}
 }
