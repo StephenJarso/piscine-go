@@ -8,6 +8,7 @@ import (
 
 func main() {
 	arguments := os.Args
+	upper := false
 	var letter rune
 	length := len(arguments)
 	var runes []rune
@@ -20,7 +21,11 @@ func main() {
 			}
 		}
 		if num >= 1 && num <= 26 {
-			letter := rune('a' + num - 1)
+			if upper {
+				letter := rune('A' + num - 1)
+			} else {
+				letter := rune('a' + num - 1)
+			}
 			z01.PrintRune(letter)
 		}
 		z01.PrintRune(' ')
