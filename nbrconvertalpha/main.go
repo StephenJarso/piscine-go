@@ -29,7 +29,7 @@ func main() {
 			if upper {
 				letter = rune('A' + num - 1)
 			} else {
-				letter := rune('a' + num - 1)
+				letter = rune('a' + num - 1)
 			}
 			z01.PrintRune(letter)
 		} else {
