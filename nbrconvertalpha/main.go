@@ -14,7 +14,7 @@ func main() {
 	length := len(arguments)
 	var runes []rune
 	if length < 1 {
-		return 0
+		return
 	}
 	if length > 1 && arguments[1] == "--upper" {
 		upper = true
