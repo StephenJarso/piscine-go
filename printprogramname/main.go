@@ -9,8 +9,10 @@ import (
 func main() {
 	name := os.Args[0]
 
-	for _, i := range name {
+	for i, ch := range name {
+		if i > 1 {
 		z01.PrintRune(i)
+		}
 	}
 	z01.PrintRune('\n')
 }
