@@ -11,8 +11,8 @@ func main() {
 	name := arguments[0]
 
 	runes := []rune(name)
-	for _, i := range runes {
-		z01.PrintRune(i)
+	for i := range runes {
+		z01.PrintRune(rune[i])
 	}
 	z01.PrintRune('\n')
 }
