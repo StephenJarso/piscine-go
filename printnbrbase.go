@@ -29,7 +29,7 @@ func PrintNbrBase(nbr int, base string) {
 	}
 	for nbr > 0 {
 		remainder := nbr % length
-		result = append(result, base[remainder])
+		result = append(result, rune(base[remainder]))
 		nbr = nbr / length
 	}
 	for i := len(result) - 1; i >= 0; i-- {
