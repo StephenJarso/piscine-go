@@ -20,7 +20,7 @@ func PrintNbrBase(nbr int, base string) {
 	isNegative := nbr < 0
 	if isNegative {
 		if nbr == -9223372036854775808 {
-			result = "H" + result
+			result = string(base[-(nbr%baseLen)]) + result
 			nbr = -(nbr / baseLen)
 		} else {
 			nbr = -nbr
