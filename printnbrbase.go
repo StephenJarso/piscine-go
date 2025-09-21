@@ -18,6 +18,7 @@ func PrintNbrBase(nbr int, base string) {
 	}
 	z01.PrintRune(rune(base[nbr%baseLen]))
 }
+
 func isValid(base string) bool {
 	if len(base) < 2 {
 		return false
