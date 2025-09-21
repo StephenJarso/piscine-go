@@ -25,10 +25,10 @@ func PrintNbrBase(nbr int, base string) {
 	}
 	if nbr < 0 {
 		z01.PrintRune('-')
-		nbr = -nbr
 	}
 	if nbr == 0 {
 		z01.PrintRune(rune(base[0]))
+		return
 	}
 	for nbr > 0 {
 		remainder := nbr % length
