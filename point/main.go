@@ -1,8 +1,6 @@
 package main
 
 import (
-	"fmt"
-
 	"github.com/01-edu/z01"
 )
 
@@ -19,6 +17,17 @@ func main() {
 	points := &point{}
 
 	setPoint(points)
-
-	fmt.Printf("x = %d, y = %d\n", points.x, points.y)
+	z01.PrintRune('x')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+	z01.PrintInt(points.x)
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	z01.PrintRune('y')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+	z01.PrintInt(points.y)
+	z01.PrintRune('\n')
 }
