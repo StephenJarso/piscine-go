@@ -3,45 +3,31 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintNbrBase(nbr int, base string) {
-	length := len(base)
-	if length < 2 {
-		printInvalid()
-		return
-	}
-	for i := 0; i < length; i++ {
-		if base[i] == '-' || base[i] == '+' {
-			printInvalid()
-			return
-		}
-		for j := i + 1; j < length; j++ {
-			if base[i] == base[j] {
-				printInvalid()
-				return
-			}
-		}
-	}
-	if nbr == 0 {
-		z01.PrintRune(rune(base[0]))
+	if !isValid(base) {
+		z01.PrintRune('N')
+		z01.PrintRune('V')
 		return
 	}
 	if nbr < 0 {
 		z01.PrintRune('-')
+		nbr = -nbr
 	}
-	var result []rune
-	for nbr != 0 {
-		remainder := nbr % length
-		if remainder < 0 {
-			remainder += length
-		}
-		result = append(result, rune(base[remainder]))
-		nbr /= length
+	baseLen := len(base)
+	if nbr >= baseLen {
+		PrintNbrBase(nbr/baseLen, base)
 	}
-	for i := len(result) - 1; i >= 0; i-- {
-		z01.PrintRune(result[i])
-	}
+	z01.PrintRune(rune(base[nbr%baseLen]))
 }
-
-func printInvalid() {
-	z01.PrintRune('N')
-	z01.PrintRune('V')
+func isValid(base string) bool {
+	if len(base) < 2 {
+		return false
+	}
+	seen := make(map[rune]bool)
+	for _, r := range base {
+		if r == '+' || r == '-' || seen[r] {
+			return false
+		}
+		seen[r] = true
+	}
+	return true
 }
