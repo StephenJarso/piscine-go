@@ -12,7 +12,6 @@ type point struct {
 }
 
 func setPoint(ptr *point) {
-	ptr.x = 42
 	ptr.y = 21
 }
 
@@ -21,5 +20,5 @@ func main() {
 
 	setPoint(points)
 
-	fmt.Printf("x = %d, y = %d\n",points.x, points.y)
+	fmt.Printf("x = %d, y = %d\n", points.x, points.y)
 }
