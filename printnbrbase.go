@@ -5,7 +5,7 @@ import (
 )
 
 func PrintNbrBase(nbr int, base string) {
-	var result []byte
+	var result []rune
 	length := len(base)
 	if length < 2 {
 		printInvalid()
