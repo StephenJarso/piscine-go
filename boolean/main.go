@@ -15,9 +15,9 @@ func printStr(s string) {
 
 func isEven(nbr int) boolean {
 	if nbr%2 == 0 {
-		return yes
+		return true
 	} else {
-		return no
+		return false
 	}
 }
 
@@ -26,7 +26,7 @@ func main() {
 	OddMsg := "I have an odd number of arguments"
 
 	lengthOfArg := len(os.Args[1:])
-	if isEven(lengthOfArg) == yes {
+	if isEven(lengthOfArg) == true {
 		printStr(EvenMsg)
 	} else {
 		printStr(OddMsg)
