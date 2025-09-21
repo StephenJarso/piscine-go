@@ -9,14 +9,17 @@ func PrintNbrBase(nbr int, base string) {
 	length := len(base)
 	if length < 2 {
 		printInvalid()
+		return
 	}
 	for i := 0; i < length; i++ {
 		if base[i] == '-' || base[i] == '+' {
 			printInvalid()
+			return
 		}
 		for j := i + 1; j < length; j++ {
 			if base[i] == base[j] {
 				printInvalid()
+				return
 			}
 		}
 	}
