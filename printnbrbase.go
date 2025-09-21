@@ -1,31 +1,31 @@
 package piscine
 
 import (
-	"fmt"
+	"github.com/01-edu/z01"
 )
 
 func PrintNbrBase(nbr int, base string) {
 	var result []byte
 	length := len(base)
 	if length < 2 {
-		fmt.Println("NV")
+		printInvalid()
 	}
 	for i := 0; i < length; i++ {
 		if base[i] == '-' || base[i] == '+' {
-			fmt.Println("NV")
+			printInvalid()
 		}
 		for j := i + 1; j < length; j++ {
 			if base[i] == base[j] {
-				fmt.Println("NV")
+				printInvalid()
 			}
 		}
 	}
 	if nbr < 0 {
-		fmt.Println("-")
+		z01.PrintRune('-')
 		nbr = -nbr
 	}
 	if nbr == 0 {
-		fmt.Printf("%c", base[0])
+		z01.PrintRune(rune(base[0]))
 	}
 	for nbr > 0 {
 		remainder := nbr % length
@@ -33,6 +33,10 @@ func PrintNbrBase(nbr int, base string) {
 		nbr = nbr / length
 	}
 	for i := len(result) - 1; i >= 0; i-- {
-		fmt.Printf("%c", result[i])
+		z01.PrintRune(result[i])
 	}
+}
+func printInvalid() {
+	z01.PrintRune('N')
+	z01.PrintRune('V')
 }
