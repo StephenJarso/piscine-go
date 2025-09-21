@@ -30,7 +30,7 @@ func PrintNbrBase(nbr int, base string) {
 		z01.PrintRune(rune(base[0]))
 		return
 	}
-	for nbr > 0 {
+	for nbr != 0 {
 		remainder := nbr % length
 		result = append(result, rune(base[remainder]))
 		nbr = nbr / length
