@@ -33,21 +33,13 @@ func main() {
 	z01.PrintRune('\n')
 }
 
-func printNbr(n int) {
-	if n == 0 {
-		z01.PrintRune('0')
-		return
-	}
+func printInt(n int) {
 	if n < 0 {
 		z01.PrintRune('-')
 		n = -n
 	}
-	digits := []rune{}
-	for n > 0 {
-		digits = append([]rune{rune(n%10 + '0')}, digits...)
-		n /= 10
+	if n >= 10 {
+		printInt(n / 10)
 	}
-	for _, d := range digits {
-		z01.PrintRune(d)
-	}
+	z01.PrintRune(rune(n%10 + '0'))
 }
