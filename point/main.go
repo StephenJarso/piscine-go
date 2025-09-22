@@ -29,18 +29,19 @@ func main() {
 	IntoRune(points.x)
 	z01.PrintRune(',')
 	PrintRune(' ')
-	z01.PrintRune('y')
+	PrintRune('y')
 	PrintRune(' ')
-	z01.PrintRune('=')
+	PrintRune('=')
 	PrintRune(' ')
 	IntoRune(points.y)
-	z01.PrintRune('\n')
+	PrintRune('\n')
+
 }
 
 func check(r int) {
 	c := '0'
 	if r == 0 {
-		z01.PrintRune(c)
+		PrintRune(r)
 		return
 	}
 	for i := 1; i <= r%10; i++ {
@@ -58,7 +59,7 @@ func check(r int) {
 
 func IntoRune(n int) {
 	if n < 0 {
-		z01.PrintRune('-')
+		PrintRune('-')
 	}
 	check(n)
 }
