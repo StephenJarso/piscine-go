@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strconv"
 )
 
 func main() {
@@ -11,13 +12,11 @@ func main() {
 		fmt.Printf("Usage: %s -c <bytes> <file> [file...]\n", os.Args[0])
 		os.Exit(1)
 	}
-
-	n := Atoi(args[1])
-	if n <= 0 {
+	n, err := strconv.Atoi(args[1])
+	if err != nil || n < 0 {
 		fmt.Printf("ERROR: invalid byte count\n")
 		os.Exit(1)
 	}
-
 	files := args[2:]
 	hadErr := false
 	prevEndedWithNewline := true
@@ -30,11 +29,9 @@ func main() {
 			prevEndedWithNewline = false
 			continue
 		}
-
 		if i > 0 && !prevEndedWithNewline {
 			fmt.Printf("\n")
 		}
-
 		if len(files) > 1 {
 			fmt.Printf("==> %s <==\n", fname)
 		}
@@ -44,7 +41,6 @@ func main() {
 			start = len(data) - n
 		}
 		fmt.Printf("%s", data[start:])
-
 		if len(data) > 0 && data[len(data)-1] == '\n' {
 			prevEndedWithNewline = true
 		} else {
@@ -55,26 +51,4 @@ func main() {
 	if hadErr {
 		os.Exit(1)
 	}
-}
-
-func Atoi(s string) int {
-	if len(s) == 0 {
-		return 0
-	}
-	sign := 1
-	start := 0
-	if s[0] == '-' {
-		sign = -1
-		start = 1
-	} else if s[0] == '+' {
-		start = 1
-	}
-	res := 0
-	for i := start; i < len(s); i++ {
-		if s[i] < '0' || s[i] > '9' {
-			return 0
-		}
-		res = res*10 + int(s[i]-'0')
-	}
-	return sign * res
 }
