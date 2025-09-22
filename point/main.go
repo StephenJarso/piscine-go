@@ -13,7 +13,8 @@ func setPoint(ptr *point) {
 	ptr.x = 42
 	ptr.y = 21
 }
-func PrintRune (s rune){
+
+func PrintRune(s rune) {
 	z01.PrintRune(s)
 }
 
