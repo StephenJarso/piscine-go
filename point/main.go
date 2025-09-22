@@ -35,7 +35,6 @@ func main() {
 	PrintRune(' ')
 	IntoRune(points.y)
 	PrintRune('\n')
-
 }
 
 func check(r int) {
