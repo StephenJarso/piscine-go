@@ -13,22 +13,25 @@ func setPoint(ptr *point) {
 	ptr.x = 42
 	ptr.y = 21
 }
+func PrintRune (s rune){
+	z01.PrintRune(s)
+}
 
 func main() {
 	points := &point{}
 
 	setPoint(points)
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
+	PrintRune('x')
+	PrintRune(' ')
+	PrintRune('=')
+	PrintRune(' ')
 	IntoRune(points.x)
 	z01.PrintRune(',')
-	z01.PrintRune(' ')
+	PrintRune(' ')
 	z01.PrintRune('y')
-	z01.PrintRune(' ')
+	PrintRune(' ')
 	z01.PrintRune('=')
-	z01.PrintRune(' ')
+	PrintRune(' ')
 	IntoRune(points.y)
 	z01.PrintRune('\n')
 }
