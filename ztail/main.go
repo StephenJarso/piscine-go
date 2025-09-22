@@ -22,6 +22,13 @@ func main() {
 	hadErr := false
 
 	for i, fname := range files {
+		data, err := os.ReadFile(fname)
+		if err != nil {
+			fmt.Printf("%s\n", err.Error())
+			hadErr = true
+			continue
+		}
+
 		if i > 0 {
 			fmt.Printf("\n")
 		}
@@ -30,18 +37,10 @@ func main() {
 			fmt.Printf("==> %s <==\n", fname)
 		}
 
-		data, err := os.ReadFile(fname)
-		if err != nil {
-			fmt.Printf("%s\n", err.Error())
-			hadErr = true
-			continue
-		}
-
 		start := 0
 		if len(data) > n {
 			start = len(data) - n
 		}
-
 		fmt.Printf("%s", data[start:])
 	}
 
