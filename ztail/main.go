@@ -26,7 +26,6 @@ func main() {
 	if len(data) > n {
 		start = len(data) - n
 	}
-
 	printString(string(data[start:]))
 }
 
