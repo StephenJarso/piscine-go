@@ -32,6 +32,7 @@ func main() {
 		printString(string(data))
 	}
 }
+
 func printString(s string) {
 	for _, r := range s {
 		z01.PrintRune(r)
