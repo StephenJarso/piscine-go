@@ -22,17 +22,32 @@ func main() {
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.intoRune(points.x)
+	printNbr(points.x)
 	z01.PrintRune(',')
 	z01.PrintRune(' ')
 	z01.PrintRune('y')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.intoRune(points.y)
+	printNbr(points.y)
 	z01.PrintRune('\n')
 }
 
-func intoRune(i int) rune {
-	return rune(i + '0')
+func printNbr(n int) {
+	if n == 0 {
+		z01.PrintRune('0')
+		return
+	}
+	if n < 0 {
+		z01.PrintRune('-')
+		n = -n
+	}
+	digits := []rune{}
+	for n > 0 {
+		digits = append([]rune{rune(n%10 + '0')}, digits...)
+		n /= 10
+	}
+	for _, d := range digits {
+		z01.PrintRune(d)
+	}
 }
