@@ -22,17 +22,17 @@ func main() {
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.PrintInt(points.x)
+	z01.intoRune(points.x)
 	z01.PrintRune(',')
 	z01.PrintRune(' ')
 	z01.PrintRune('y')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.PrintInt(points.y)
+	z01.intoRune(points.y)
 	z01.PrintRune('\n')
 }
 
 func intoRune(i int) rune {
 	return rune(i + '0')
-}	
+}
