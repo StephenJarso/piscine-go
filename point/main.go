@@ -40,7 +40,7 @@ func main() {
 func check(r int) {
 	c := '0'
 	if r == 0 {
-		PrintRune(r)
+		PrintRune(c)
 		return
 	}
 	for i := 1; i <= r%10; i++ {
