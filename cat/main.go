@@ -18,18 +18,24 @@ func main() {
 		printString(string(data))
 		return
 	}
-	for i, fileName := range args {
+	prevEndedWithNewline := true
+	for _, fileName := range args {
 		data, err := os.ReadFile(fileName)
 		if err != nil {
 			printString(err.Error())
 			z01.PrintRune('\n')
+			prevEndedWithNewline = true
 			continue
 		}
-
-		if i > 0 {
+		if !prevEndedWithNewline {
 			z01.PrintRune('\n')
 		}
 		printString(string(data))
+		if len(data) > 0 && data[len(data)-1] == '\n' {
+			prevEndedWithNewline = true
+		} else {
+			prevEndedWithNewline = false
+		}
 	}
 }
 
