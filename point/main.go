@@ -10,6 +10,7 @@ type point struct {
 }
 
 func setPoint(ptr *point) {
+	ptr.x = 42
 	ptr.y = 21
 }
 
@@ -31,3 +32,7 @@ func main() {
 	z01.PrintInt(points.y)
 	z01.PrintRune('\n')
 }
+
+func intoRune(i int) rune {
+	return rune(i + '0')
+}	
