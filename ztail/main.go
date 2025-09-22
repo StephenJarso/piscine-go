@@ -1,38 +1,35 @@
 package main
 
 import (
+	"fmt"
 	"os"
-
-	"github.com/01-edu/z01"
 )
 
 func main() {
 	args := os.Args[1:]
 	if len(args) < 4 {
-		printString("ERROR: usage tail -c <bytes> <file>\n")
+		fmt.Printf("ERROR: usage tail -c <bytes> <file>\n")
 		os.Exit(1)
 	}
+
 	n := Atoi(args[2])
 	if n <= 0 {
-		printString("ERROR: invalid byte count\n")
+		fmt.Printf("ERROR: invalid byte count\n")
 		os.Exit(1)
 	}
+
 	data, err := os.ReadFile(args[3])
 	if err != nil {
-		printString("ERROR: " + err.Error() + "\n")
+		fmt.Printf("ERROR: %s\n", err.Error())
 		os.Exit(1)
 	}
+
 	start := 0
 	if len(data) > n {
 		start = len(data) - n
 	}
-	printString(string(data[start:]))
-}
 
-func printString(s string) {
-	for _, r := range s {
-		z01.PrintRune(r)
-	}
+	fmt.Printf("%s", data[start:])
 }
 
 func Atoi(s string) int {
@@ -40,6 +37,7 @@ func Atoi(s string) int {
 	if len(runes) == 0 {
 		return 0
 	}
+
 	sign := 1
 	start := 0
 	if runes[0] == '-' {
@@ -48,6 +46,7 @@ func Atoi(s string) int {
 	} else if runes[0] == '+' {
 		start = 1
 	}
+
 	result := 0
 	for _, r := range runes[start:] {
 		if r < '0' || r > '9' {
