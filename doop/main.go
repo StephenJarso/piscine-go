@@ -2,147 +2,87 @@ package main
 
 import (
 	"os"
-
-	"github.com/01-edu/z01"
 )
 
-const (
-	MaxInt = int64(^uint64(0) >> 1)
-	MinInt = -MaxInt - 1
-)
+func Atoi(str string) int {
+	if len(str) == 0 {
+		return 0
+	}
+	sign := 1
+	start := 0
+	if str[0] == '-' {
+		sign = -1
+		start = 1
+	} else if str[0] == '+' {
+		start = 1
+	}
+	var sum int
+	for i := start; i < len(str); i++ {
+		if str[i] < '0' || str[i] > '9' {
+			return 0
+		}
+		sum = sum*10 + int(str[i]-'0')
+	}
+	return sum * sign
+}
+
+func RevString(str string) string {
+	var rev string
+	for i := len(str) - 1; i >= 0; i-- {
+		rev += string(str[i])
+	}
+	return rev
+}
+
+func Itoa(n int) string {
+	if n == 0 {
+		return "0"
+	}
+	sign := ""
+	if n < 0 {
+		sign = "-"
+		n = -n
+	}
+	var str string
+	for n > 0 {
+		str += string(rune(n%10) + '0')
+		n /= 10
+	}
+	return sign + RevString(str)
+}
 
 func main() {
-	args := os.Args[1:]
-	if len(args) != 3 {
+	args := os.Args
+	if len(args) != 4 {
 		return
 	}
+	a := Atoi(args[1])
+	b := Atoi(args[3])
+	op := args[2]
 
-	a, ok1 := Atoi(args[0])
-	b, ok2 := Atoi(args[2])
-	op := args[1]
-
-	if !ok1 || !ok2 {
-		return
-	}
-
+	var result int
 	switch op {
 	case "+":
-		if checkOverflowAdd(a, b) {
-			return
-		}
-		PrintInt(a + b)
+		result = a + b
 	case "-":
-		if checkOverflowSub(a, b) {
-			return
-		}
-		PrintInt(a - b)
+		result = a - b
 	case "*":
-		if checkOverflowMul(a, b) {
-			return
-		}
-		PrintInt(a * b)
+		result = a * b
 	case "/":
 		if b == 0 {
-			PrintStr("No division by 0\n")
+			os.Stdout.Write([]byte("No division by 0\n"))
 			return
 		}
-		PrintInt(a / b)
+		result = a / b
 	case "%":
 		if b == 0 {
-			PrintStr("No modulo by 0\n")
+			os.Stdout.Write([]byte("No modulo by 0\n"))
 			return
 		}
-		PrintInt(a % b)
+		result = a % b
 	default:
 		return
 	}
-}
 
-func PrintStr(s string) {
-	for _, r := range s {
-		z01.PrintRune(r)
-	}
-}
-
-func PrintInt(n int64) {
-	if n == 0 {
-		z01.PrintRune('0')
-		z01.PrintRune('\n')
-		return
-	}
-	if n < 0 {
-		z01.PrintRune('-')
-		n = -n
-	}
-	var digits []rune
-	for n > 0 {
-		d := n % 10
-		digits = append([]rune{rune(d + '0')}, digits...)
-		n /= 10
-	}
-	for _, r := range digits {
-		z01.PrintRune(r)
-	}
-	z01.PrintRune('\n')
-}
-
-func Atoi(s string) (int64, bool) {
-	if len(s) == 0 {
-		return 0, false
-	}
-	sign := int64(1)
-	start := 0
-	if s[0] == '-' {
-		sign = -1
-		start = 1
-	} else if s[0] == '+' {
-		start = 1
-	}
-
-	var result int64
-	for i := start; i < len(s); i++ {
-		if s[i] < '0' || s[i] > '9' {
-			return 0, false
-		}
-		d := int64(s[i] - '0')
-		if result > (MaxInt-d)/10 {
-			return 0, false
-		}
-		result = result*10 + d
-	}
-	result *= sign
-	if result > MaxInt || result < MinInt {
-		return 0, false
-	}
-	return result, true
-}
-
-func checkOverflowAdd(a, b int64) bool {
-	if (b > 0 && a > MaxInt-b) || (b < 0 && a < MinInt-b) {
-		return true
-	}
-	return false
-}
-
-func checkOverflowSub(a, b int64) bool {
-	if (b < 0 && a > MaxInt+b) || (b > 0 && a < MinInt+b) {
-		return true
-	}
-	return false
-}
-
-func checkOverflowMul(a, b int64) bool {
-	if a == 0 || b == 0 {
-		return false
-	}
-	if a == -1 && b == MinInt {
-		return true
-	}
-	if b == -1 && a == MinInt {
-		return true
-	}
-	if a > MaxInt/b || a < MinInt/b {
-		return true
-	}
-	return false
+	os.Stdout.Write([]byte(Itoa(result) + "\n"))
 }
