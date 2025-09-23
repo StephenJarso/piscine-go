@@ -1,8 +1,9 @@
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"github.com/01-edu/z01"
 )
 
 const (
@@ -29,32 +30,60 @@ func main() {
 		if checkOverflowAdd(a, b) {
 			return
 		}
-		fmt.Println(a + b)
+		PrintInt(a + b)
 	case "-":
 		if checkOverflowSub(a, b) {
 			return
 		}
-		fmt.Println(a - b)
+		PrintInt(a - b)
 	case "*":
 		if checkOverflowMul(a, b) {
 			return
 		}
-		fmt.Println(a * b)
+		PrintInt(a * b)
 	case "/":
 		if b == 0 {
-			fmt.Println("No division by 0")
+			PrintStr("No division by 0\n")
 			return
 		}
-		fmt.Println(a / b)
+		PrintInt(a / b)
 	case "%":
 		if b == 0 {
-			fmt.Println("No modulo by 0")
+			PrintStr("No modulo by 0\n")
 			return
 		}
-		fmt.Println(a % b)
+		PrintInt(a % b)
 	default:
 		return
 	}
+}
+
+func PrintStr(s string) {
+	for _, r := range s {
+		z01.PrintRune(r)
+	}
+}
+
+func PrintInt(n int64) {
+	if n == 0 {
+		z01.PrintRune('0')
+		z01.PrintRune('\n')
+		return
+	}
+	if n < 0 {
+		z01.PrintRune('-')
+		n = -n
+	}
+	var digits []rune
+	for n > 0 {
+		d := n % 10
+		digits = append([]rune{rune(d + '0')}, digits...)
+		n /= 10
+	}
+	for _, r := range digits {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
 }
 
 func Atoi(s string) (int64, bool) {
