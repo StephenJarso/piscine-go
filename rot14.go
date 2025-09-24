@@ -11,7 +11,9 @@ func Rot14(s string) string {
 			result += string(ch+14)
 		} else if ch >= 'l' && ch <= 'z' || ch >='L' && ch <= 'Z' {
 			result += string(ch-12)
-		} 
+		} else {
+			return result + string(ch)
+		}
 	}
 	return result
 }
