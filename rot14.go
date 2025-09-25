@@ -5,15 +5,15 @@ package piscine
 // )
 
 func Rot14(s string) string {
-	result:= ""
+	result := ""
 	for _, ch := range s {
-		if ch >= 'A' && ch <= 'L' || ch >='a' && ch <= 'l' {
-			result += string(ch+14)
-		} else if ch >= 'l' && ch <= 'z' || ch >='L' && ch <= 'Z' {
-			result += string(ch-12)
+		if ch >= 'A' && ch <= 'L' || ch >= 'a' && ch <= 'l' {
+			result += string(ch + 14)
+		} else if ch >= 'l' && ch <= 'z' || ch >= 'L' && ch <= 'Z' {
+			result += string(ch - 12)
 		} else {
 			result += string(ch)
 		}
 	}
-	return result 
+	return result
 }
