@@ -1,16 +1,18 @@
 package piscine
 
 func Unmatch(elems []int) int {
-	counts := make(map[int]int)
-
+	var quant int
 	for _, el := range elems {
-		counts[el]++
-	}
-
-	for k, v := range counts {
-		if v%2 != 0 {
-			return k
+		quant = 0
+		for _, v := range elems {
+			if v == el {
+				quant++
+			}
+		}
+		if quant%2 != 0 {
+			return el
 		}
 	}
 	return -1
 }
+
