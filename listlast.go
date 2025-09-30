@@ -1,8 +1,9 @@
 package piscine
 
 func ListLast(l *List) interface{} {
-	for n := l.head; n != nil; n = n.Next {
-		data := n.Data
+	n := l.Head
+	for n.Next != nil{
+		n = n.Next
 	}
-	return data
+	return n.Data
 }
