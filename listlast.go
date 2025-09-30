@@ -1,9 +1,12 @@
 package piscine
 
 func ListLast(l *List) interface{} {
-	n := l.Tail
-	for n.Tail != nil {
-		n = n.Tail
+	if l.Head == nil {
+		return nil
+	}
+	n := l.Head
+	for n.Next != nil {
+		n = n.Next
 	}
 	return n.Data
 }
