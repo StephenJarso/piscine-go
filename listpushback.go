@@ -13,19 +13,10 @@ type List struct {
 func ListPushBack(l *List, data interface{}) {
 	newNode := NodeL{Data: data}
 	if l.Head == nil {
-		l.Head = &NewNode
-		l.Tail = &Newnode
-	} else {
+		l.Head = &newNode
 		l.Tail = &newNode
-	}
-}
-
-func printList(l *List) {
-	if l.Head == nil {
-		return
-	}
-
-	for n := l.Head; n != nil; n = n.Next {
-		return n.Data
+	} else {
+		l.Tail.Next = &newNode
+		l.Tail = &newNode
 	}
 }
