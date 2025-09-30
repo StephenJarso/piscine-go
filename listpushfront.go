@@ -8,6 +8,5 @@ func ListPushFront(l *List, data interface{}) {
 	} else {
 		newNode.Next = l.Head
 		l.Head = &newNode
-		
 	}
 }
