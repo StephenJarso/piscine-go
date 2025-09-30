@@ -23,6 +23,7 @@ func ListPushBack(l *List, data interface{}) {
 		l.Tail = &newNode
 	}
 }
+
 func printList(l *List) {
 	if l.Head == nil {
 		return
