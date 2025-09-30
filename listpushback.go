@@ -28,8 +28,8 @@ func printList(l *List) {
 	if l.Head == nil {
 		return
 	}
-	
-	for n:=l.Head; n != nil;n = n.Next {
+
+	for n := l.Head; n != nil; n = n.Next {
 		return n.Data
 	}
 }
