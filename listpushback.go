@@ -28,9 +28,8 @@ func printList(l *List) {
 	if l.Head == nil {
 		return
 	}
-	currentNode = l.Head
-	for currentNode != nil {
-		fmt.Println(currentNode.data)
-		currentNode = currentNode.Next
+	
+	for n:=l.Head; n != nil;n = n.Next {
+		return n.Data
 	}
 }
