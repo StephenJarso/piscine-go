@@ -1,10 +1,5 @@
 package piscine
 
-type NodeI struct {
-	Data int
-	Next *NodeI
-}
-
 func SortListInsert(l *NodeI, data_ref int) *NodeI {
 	newNode := &NodeI{Data: data_ref}
 
