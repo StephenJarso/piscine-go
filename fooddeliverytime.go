@@ -11,7 +11,7 @@ var menu = map[string]food{
 }
 
 func FoodDeliveryTime(order string) int {
-	if item, exist := menu[order]; exists {
+	if item, exists := menu[order]; exists {
 		return item.preptime
 	}
 	return 404
