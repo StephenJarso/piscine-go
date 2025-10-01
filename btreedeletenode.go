@@ -7,11 +7,64 @@ type TreeNode struct {
 	Right  *TreeNode
 }
 
+// Insert data into BST
+func BTreeInsertData(root *TreeNode, data string) *TreeNode {
+	if root == nil {
+		return &TreeNode{Data: data}
+	}
+
+	if data < root.Data {
+		if root.Left == nil {
+			root.Left = &TreeNode{Data: data, Parent: root}
+		} else {
+			BTreeInsertData(root.Left, data)
+		}
+	} else {
+		if root.Right == nil {
+			root.Right = &TreeNode{Data: data, Parent: root}
+		} else {
+			BTreeInsertData(root.Right, data)
+		}
+	}
+	return root
+}
+
+// Search for a node
+func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
+	if root == nil {
+		return nil
+	}
+	if elem == root.Data {
+		return root
+	} else if elem < root.Data {
+		return BTreeSearchItem(root.Left, elem)
+	}
+	return BTreeSearchItem(root.Right, elem)
+}
+
+// Check if BST
+func BTreeIsBinary(root *TreeNode) bool {
+	return isBST(root, "", "")
+}
+
+func isBST(node *TreeNode, min, max string) bool {
+	if node == nil {
+		return true
+	}
+	if min != "" && node.Data <= min {
+		return false
+	}
+	if max != "" && node.Data >= max {
+		return false
+	}
+	return isBST(node.Left, min, node.Data) && isBST(node.Right, node.Data, max)
+}
+
+// Find min node
 func BTreeMin(root *TreeNode) *TreeNode {
 	if root == nil {
 		return nil
 	}
-
 	current := root
 	for current.Left != nil {
 		current = current.Left
@@ -19,6 +72,7 @@ func BTreeMin(root *TreeNode) *TreeNode {
 	return current
 }
 
+// Replace a subtree
 func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
 	if node == nil {
 		return root
@@ -36,18 +90,17 @@ func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
 	return root
 }
 
+// Delete node from BST
 func BTreeDeleteNode(root, node *TreeNode) *TreeNode {
 	if node == nil {
 		return root
 	}
-
 	if node.Left == nil {
 		root = BTreeTransplant(root, node, node.Right)
 	} else if node.Right == nil {
 		root = BTreeTransplant(root, node, node.Left)
 	} else {
 		successor := BTreeMin(node.Right)
-
 		if successor.Parent != node {
 			root = BTreeTransplant(root, successor, successor.Right)
 			successor.Right = node.Right
@@ -55,13 +108,11 @@ func BTreeDeleteNode(root, node *TreeNode) *TreeNode {
 				successor.Right.Parent = successor
 			}
 		}
-
 		root = BTreeTransplant(root, node, successor)
 		successor.Left = node.Left
 		if successor.Left != nil {
 			successor.Left.Parent = successor
 		}
 	}
-
 	return root
 }
