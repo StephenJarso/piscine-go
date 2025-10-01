@@ -7,7 +7,6 @@ func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
 
 	if elem == root.Data {
 		return root
-	} 
 	else if elem < root.Data {
 		return BTreeSearchItem(root.Left, elem)
 	} else {
