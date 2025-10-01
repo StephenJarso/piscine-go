@@ -7,6 +7,61 @@ type TreeNode struct {
 	Right  *TreeNode
 }
 
+func BTreeInsertData(root *TreeNode, data string) *TreeNode {
+	// check if the data is more or less than the root data
+	// if data < rootdata move to left subtree
+	// if data > rootdata move to the right
+	if root == nil {
+		root.Data = data
+	}
+	if data < root.Data {
+		if root.Left == nil {
+			root.Left = &TreeNode{Data: data, Parent: root}
+		} else {
+			BTreeInsertData(root.Left, data)
+		}
+	} else {
+		if root.Right == nil {
+			root.Right = &TreeNode{Data: data, Parent: root}
+		} else {
+			BTreeInsertData(root.Right, data)
+		}
+	}
+	return root
+}
+func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
+	if root == nil {
+		return nil
+	}
+
+	if elem == root.Data {
+		return root
+	} else if elem < root.Data {
+		return BTreeSearchItem(root.Left, elem)
+	} else {
+		return BTreeSearchItem(root.Right, elem)
+	}
+}
+
+func BTreeIsBinary(root *TreeNode) bool {
+	return isBST(root, "", "")
+}
+
+func isBST(node *TreeNode, min, max string) bool {
+	if node == nil {
+		return true
+	}
+
+	if min != "" && node.Data <= min {
+		return false
+	}
+	if max != "" && node.Data >= max {
+		return false
+	}
+
+	return isBST(node.Left, min, node.Data) && isBST(node.Right, node.Data, max)
+}
+
 func BTreeMin(root *TreeNode) *TreeNode {
 	if root == nil {
 		return nil
