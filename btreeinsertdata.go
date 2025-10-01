@@ -25,5 +25,4 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 			BTreeInsertData(root.Right, data)
 		}
 	}
-
 }
