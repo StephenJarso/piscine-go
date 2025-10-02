@@ -7,13 +7,13 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	for i := 0; i < len(str); i++ {
 		ch := str[i]
 
-		if ch != ' ' {
-			word += string(ch)
-		} else {
+		if ch == ' ' {
 			if word != "" {
 				counts[word]++
 				word = ""
 			}
+		} else {
+			word += string(ch)
 		}
 	}
 
