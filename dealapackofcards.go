@@ -1,10 +1,14 @@
 package piscine
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/01-edu/z01"
+)
 
 func DealAPackOfCards(deck []int) {
-	players := 4
 	cardsPerPlayer := 3
+	players := 4
 
 	for i := 0; i < players; i++ {
 		fmt.Printf("Player %d: ", i+1)
@@ -16,6 +20,6 @@ func DealAPackOfCards(deck []int) {
 				fmt.Printf("%d, ", card)
 			}
 		}
-		fmt.Printf("\n")
+		z01.PrintRune('\n')
 	}
 }
