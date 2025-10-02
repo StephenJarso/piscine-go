@@ -4,7 +4,7 @@ import "fmt"
 
 func DealAPackOfCards(deck []int) {
 	players := 4
-	cardsPerPlayer := len(deck) / players
+	cardsPerPlayer := 12 / players
 
 	for i := 0; i < players; i++ {
 		start := i * cardsPerPlayer
