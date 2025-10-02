@@ -15,5 +15,4 @@ func CollatzCountdown(start int) int {
 	}
 
 	return steps
-
 }
